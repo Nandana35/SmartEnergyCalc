@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🔋 Smart Energy Consumption Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+
+  <!-- Authentication Section -->
+  <section id="authSection">
+    <h2>👤 User Login</h2>
+    <label for="authUsername">Username:</label>
+    <input type="text" id="authUsername" placeholder="e.g., john_doe" />
+
+    <label for="authPassword">Password:</label>
+    <input type="password" id="authPassword" placeholder="" />
+
+    <div>
+      <button type="button" onclick="registerUser()">🆕 New User</button>
+      <button type="button" onclick="loginUser()">🔓 Login</button>
+    </div>
+    <a href="#" onclick="showResetForm()">Forgot Password?</a>
+  </section>
+
+  <!-- Password Reset Section -->
+  <section id="resetForm" style="display:none;">
+    <h3>🔑 Reset Password</h3>
+    <input type="text" id="resetUsername" placeholder="Enter Username" />
+    <input type="password" id="newPassword" placeholder="New Password" />
+    <button type="button" onclick="resetPassword()">Reset Password</button>
+  </section>
+
+  <!-- User Greeting -->
+  <section id="userGreeting" style="display:none;">
+    <p>
+      Welcome, <span id="loggedInUser"></span>! 
+      <button type="button" onclick="logout()">Logout</button>
+    </p>
+  </section>
+
+  <!-- User Profile -->
+  <section id="profileDashboard" style="display:none;">
+    <h3>👤 <span id="profileUsername"></span></h3>
+    <p>Total Appliances Added: <span id="totalAppliances"></span></p>
+    <p>Estimated Lifetime Savings: ₹<span id="lifetimeSavings"></span></p>
+    <button type="button" onclick="downloadPDF()">📄 Download Latest Report</button>
+    <button type="button" onclick="compareApplianceData()">📊 Compare Usage</button>
+    <div id="comparisonResult"></div>
+  </section>
+
+  <!-- Main Container -->
+  <div class="container">
+    <h1>🔋 Smart Energy Consumption Calculator</h1>
+    <p class="tagline">Track usage • Cut costs • Save energy 🌱</p>
+
+    <!-- Input Section -->
+    <section>
+
+      <label for="applianceType">📦 Choose Appliance Type:</label>
+      <select id="applianceType" onchange="handleApplianceTypeChange()">
+        <option value="custom">Define your own</option>
+
+        <!-- Home Appliances -->
+        <option value="air_conditioner">Air Conditioner (HVAC)</option>
+        <option value="window_ac">Air Conditioner (Window Unit)</option>
+        <option value="home_heater">Heater (Home)</option>
+        <option value="portable_heater">Heater (Portable)</option>
+        <option value="humidifier">Humidifier</option>
+        <option value="dehumidifier">Dehumidifier</option>
+        <option value="fan">Fan (Ceiling/Table)</option>
+        <option value="led_bulb">Light Bulb (LED)</option>
+        <option value="incandescent_bulb">Light Bulb (Incandescent)</option>
+        <option value="water_heater">Electric Water Heater</option>
+
+        <!-- Kitchen Appliances -->
+        <option value="fridge">Refrigerator</option>
+        <option value="oven">Electric Range/Oven</option>
+        <option value="cooktop">Electric Cooktop/Stove</option>
+        <option value="microwave">Microwave Oven</option>
+        <option value="dishwasher">Dishwasher</option>
+        <option value="coffee_maker">Coffee Maker</option>
+        <option value="toaster">Toaster</option>
+        <option value="kettle">Electric Kettle</option>
+        <option value="electric_cooker">Electric Cooker</option>
+
+        <!-- Other Appliances -->
+        <option value="ev_charger">Electric Vehicle Charger</option>
+        <option value="tv">Television</option>
+        <option value="washing_machine">Washing Machine</option>
+        <option value="dryer">Clothes Dryer</option>
+        <option value="iron">Clothes Iron</option>
+        <option value="hair_dryer">Hair Dryer</option>
+        <option value="desktop">Desktop Computer</option>
+        <option value="laptop">Laptop Computer</option>
+        <option value="phone_charger">Smartphone Charger</option>
+        <option value="water_pump">Water Pump/Motor</option>
+      </select>
+
+      <label for="appliance">Or Enter Appliance Name:</label>
+      <input type="text" id="appliance" class="input-card" placeholder="e.g., Custom Appliance">
+
+      <label for="wattage">⚡ Wattage (W):</label>
+      <input type="number" id="wattage" class="input-card" placeholder="e.g., 75">
+
+      <label for="hours">⏰ Hours Used per Day:</label>
+      <input type="number" id="hours" class="input-card" placeholder="e.g., 8">
+
+      <div>
+        <button class="card-button" onclick="addAppliance()">+ Add Appliance</button>
+        <button class="card-button" onclick="clearAppliances()">🗑 Clear All</button>
+        <button class="card-button" onclick="saveAppliances()">📁 Save Appliances</button>
+        <button class="card-button" onclick="downloadCurrentReport()">📄 Download Current Appliance Report</button>
+        <button class="card-button" onclick="downloadSavedReport()">📁 Download Saved Appliance Report</button>
+      </div>
+    </section>
+
+    <!-- Energy Report -->
+    <section id="energyReportSection" style="display:none;">
+      <h2>📊 Energy Report</h2>
+      <div id="reportContent">
+        <p><strong>Total Energy Used:</strong> <span id="totalReportKwh">0 kWh</span></p>
+        <ul id="reportApplianceList"></ul>
+        <p><strong>Tip:</strong> <span id="reportTip">No tip yet.</span></p>
+      </div>
+    </section>
+
+    <!-- Appliance Lists -->
+    <section>
+      <h2>📋 Appliance List</h2>
+      <ul id="applianceList"></ul>
+    </section>
+
+    <section>
+      <h2>📂 Saved Appliances</h2>
+      <ul id="savedApplianceList"></ul>
+    </section>
+
+    <!-- Chatbot -->
+    <section class="chatbot-section">
+      <h2>🤖 Ask Me Anything about Energy</h2>
+      <div class="chat-box" id="chatBox">
+        <div class="bot-msg">👋 Hello! Ask me anything about energy usage, bills, or appliances.</div>
+      </div>
+      <input type="text" id="userInput" placeholder="Type your question here..." />
+      <button type="button" onclick="handleQuestion()">Ask</button>
+      <button type="button" class="clear-btn" onclick="clearChat()">Clear Chat</button>
+    </section>
+
+    <!-- Final Results -->
+    <section>
+      <h2>📈 Results & Insights</h2>
+      <p id="totalEnergy">🔌 Total Energy: 0 kWh/month</p>
+      <p id="totalBill">💰 Estimated Monthly Bill: ₹0</p>
+       <p id="yearlyBill">📅 Estimated Yearly Bill: ₹0</p> 
+      <p id="tip">💡 Energy-saving tips will appear here!</p>
+    </section>
+
+    <!-- Chart Report -->
+    <section id="reportSection">
+      <h2>📉 Energy Usage Report</h2>
+      <div id="energyReport" class="tariff-info">
+        ⚠️ 100 units free. Charges: 101–200: ₹2.25/unit | 201–500: ₹4.50/unit | >500: ₹6.00/unit
+        <br />
+        <strong>Total:</strong> <span id="totalKWhReport">0.00</span> kWh
+      </div>
+      <canvas id="energyChart" width="400" height="400"></canvas>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer-note">Designed with purpose</p>
+  </footer>
+
+  <!-- Theme Toggle -->
+  <button class="toggle-mode" onclick="toggleMode()">🌙 / ☀️</button>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

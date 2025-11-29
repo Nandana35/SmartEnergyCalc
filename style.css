@@ -1,0 +1,362 @@
+/* Root Colors for Light and Dark Modes */
+:root {
+  --bg-light: #f4f8ff;
+  --text-light: #1a1a1a;
+  --primary-light: #1e3c72;
+  --secondary-light: #2a5298;
+  --card-light: #ffffff;
+
+  --bg-dark: #0e1a2b;
+  --text-dark: #f0f0f0;
+  --primary-dark: #5c9ded;
+  --secondary-dark: #264b7a;
+  --card-dark: #1c2d4a;
+}
+
+/* Light Theme */
+body, html {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  transition: background 0.3s, color 0.3s;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+/* Container structure to eliminate unwanted bottom space */
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dark Theme */
+body.dark-mode {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* Tagline */
+.tagline {
+  text-align: center;
+  color: var(--primary-light);
+  font-style: italic;
+  font-size: 1.2rem;
+  margin: 5px auto 20px;
+}
+body.dark-mode .tagline {
+  color: var(--primary-dark);
+}
+
+/* Sections (card look) */
+section {
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 800px;
+  background-color: var(--card-light);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  width: 90%;
+}
+body.dark-mode section {
+  background-color: var(--card-dark);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.05);
+}
+
+/* Appliance Card (form block) */
+.appliance-card {
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 800px;
+  background-color: var(--card-light);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  width: 90%;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+body.dark-mode .appliance-card {
+  background-color: var(--card-dark);
+  box-shadow: 0 4px 12px rgba(255,255,255,0.05);
+}
+
+/* Appliance form labels */
+.appliance-card label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+/* Inputs inside appliance card */
+.appliance-card input,
+.appliance-card select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: var(--card-light);
+  color: var(--text-light);
+}
+body.dark-mode .appliance-card input,
+body.dark-mode .appliance-card select {
+  background-color: #1a2b3d;
+  color: #fff;
+  border: 1px solid #555;
+}
+
+/* Appliance buttons (stacked full width) */
+.appliance-card button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  background-color: var(--secondary-light);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.appliance-card button:hover {
+  background-color: var(--primary-light);
+}
+body.dark-mode .appliance-card button {
+  background-color: var(--secondary-dark);
+}
+body.dark-mode .appliance-card button:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Footer Note */
+.footer-note {
+  margin-top: auto;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #888;
+}
+body.dark-mode .footer-note {
+  color: #ccc;
+}
+
+/* Buttons (generic) */
+.clear-btn, button {
+  background-color: var(--primary-light);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.clear-btn:hover,
+button:hover {
+  background-color: var(--secondary-light);
+}
+body.dark-mode .clear-btn,
+body.dark-mode button {
+  background-color: var(--primary-dark);
+}
+body.dark-mode .clear-btn:hover,
+body.dark-mode button:hover {
+  background-color: var(--secondary-dark);
+}
+
+/* Delete Button */
+.delete-btn {
+  background-color: transparent;
+  border: none;
+  color: #e53935;
+  font-size: 1rem;
+  margin-left: 10px;
+  cursor: pointer;
+}
+.delete-btn:hover {
+  color: #b71c1c;
+}
+
+/* Headings */
+h1, h2, h3 {
+  font-weight: bold;
+  text-align: center;
+  color: var(--primary-light);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+  color: var(--primary-dark);
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+/* Dark Mode Toggle Button */
+.toggle-mode {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background-color: var(--primary-light);
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 999;
+  font-weight: bold;
+}
+body.dark-mode .toggle-mode {
+  background-color: var(--primary-dark);
+}
+
+/* Input Fields */
+input, textarea, select {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  margin: 8px 0 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: var(--card-light);
+  color: var(--text-light);
+  box-shadow: inset 1px 1px 2px rgba(0,0,0,0.05);
+}
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #1a2b3d;
+  color: #fff;
+  border: 1px solid #555;
+  box-shadow: inset 1px 1px 2px rgba(255,255,255,0.05);
+}
+
+/* Focus Styling */
+input:focus,
+textarea:focus,
+select:focus,
+button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--secondary-light);
+}
+body.dark-mode input:focus,
+body.dark-mode textarea:focus,
+body.dark-mode select:focus,
+body.dark-mode button:focus {
+  box-shadow: 0 0 0 2px var(--secondary-dark);
+}
+
+/* Chat Box Styling */
+.chatbot-section {
+  background: var(--card-light);
+  color: var(--text-light);
+}
+body.dark-mode .chatbot-section {
+  background: var(--card-dark);
+  color: var(--text-dark);
+}
+
+.chat-box {
+  background: var(--bg-light);
+  color: var(--text-light);
+  padding: 10px;
+  border-radius: 10px;
+}
+body.dark-mode .chat-box {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+.bot-msg {
+  background: hsl(0, 0%, 97%);
+  color: #004d40;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+body.dark-mode .bot-msg {
+  background: #274357;
+  color: hsl(180, 7%, 94%);
+}
+
+.user-msg {
+  background: #d1c4e9;
+  color: #311b92;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+body.dark-mode .user-msg {
+  background: #3c2d54;
+  color: #e8dcff;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .toggle-mode {
+    top: 10px;
+    right: 10px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+    margin: 10px 0 15px;
+  }
+
+  section,
+  .appliance-card {
+    padding: 15px;
+    margin: 15px auto;
+  }
+
+  input, textarea, select, button {
+    font-size: 0.95rem;
+  }
+}
+
+/* Footer */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.footer {
+  margin-top: auto;
+  padding: 10px 0;
+  text-align: center;
+  background-color: #f2f2f2;
+  border-top: 1px solid #ccc;
+}
+.footer-note {
+  margin: 0;
+}
+
+/* Tariff Info Box */
+.tariff-info {
+  background-color: #f0f8ff;
+  padding: 10px;
+  border-left: 4px solid #007BFF;
+  font-size: 0.95rem;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* Voice & Transcript */
+#voiceStatus {
+  margin-top: 10px;
+  font-style: italic;
+  color: #666;
+}
+#liveTranscript {
+  font-style: italic;
+  margin-top: 10px;
+  color: #333;
+}
